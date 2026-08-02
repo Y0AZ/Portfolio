@@ -1,6 +1,7 @@
     :root {
       --bg:        #f5f0e1;
-      --bg2:       ;
+      --bg2:       #26314a;   /* surface surélevée (boutons sidebar) */
+      --bg2-hi:    #303d5c;   /* même surface au survol */
       --bg3:       #1c2535;
       --accent:    #D4C2A1;
       --accent2:   #2fc98a;
@@ -185,23 +186,81 @@
       background: var(--border);
       margin: .4rem 0;
     }
+    /* boutons de contact : grille 2x2, effet surélevé */
     .sidebar-links {
-      display: flex;
-      gap: .9rem;
-      flex-wrap: wrap;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .55rem;
+      width: 100%;
     }
     .sidebar-links a {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: .4rem;
-      color: var(--muted);
-      font-size: .8rem;
+      min-width: 0;
+      padding: .6rem .45rem;
+      border-radius: 12px;
+      background: var(--bg2);
+      border: 1px solid rgba(255,255,255,.05);
+      color: var(--text-soft);
+      font-size: .76rem;
       text-decoration: none;
-      transition: color .2s;
+      /* relief : ombre courte de contact + ombre longue diffuse + liseré haut */
+      box-shadow:
+        0 2px 4px rgba(0,0,0,.30),
+        0 6px 14px rgba(0,0,0,.22),
+        inset 0 1px 0 rgba(255,255,255,.07);
+      transition: transform .18s ease, box-shadow .18s ease,
+                  background .18s ease, color .18s ease, border-color .18s ease;
     }
-    .sidebar-links a:hover { color: var(--accent); }
-    .sidebar-links img { width:20px; height:20px; object-fit:contain; }
+    .sidebar-links a:hover,
+    .sidebar-links a:focus-visible {
+      transform: translateY(-3px);
+      background: var(--bg2-hi);
+      color: var(--accent);
+      border-color: rgba(212,194,161,.32);
+      box-shadow:
+        0 5px 8px rgba(0,0,0,.32),
+        0 14px 26px rgba(0,0,0,.30),
+        inset 0 1px 0 rgba(255,255,255,.10);
+    }
+    .sidebar-links a:active {
+      transform: translateY(-1px);
+      box-shadow:
+        0 1px 3px rgba(0,0,0,.30),
+        0 3px 8px rgba(0,0,0,.20),
+        inset 0 1px 0 rgba(255,255,255,.05);
+    }
+    .sidebar-links a span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    /* Icônes N&B — objectif : 4 marques claires sur fond de bouton sombre.
+       Gmail et Téléphone (_d&w) sont déjà des glyphes clairs → simple éclaircissement. */
+    .sidebar-links img {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      object-fit: contain;
+      filter: grayscale(1) brightness(1.15);
+      opacity: .88;
+      transition: opacity .18s ease;
+    }
+    /* github.png est un disque sombre : inversion → plaque claire, glyphe sombre */
+    .sidebar-links img.icon-invert { filter: grayscale(1) invert(1) brightness(1.05); }
+    /* linkedin.png : le carré désaturé manque de punch, on le pousse en plaque blanche
+       (la version _d&w, trop délavée, devient illisible à 18px) */
+    .sidebar-links img.icon-boost  { filter: grayscale(1) brightness(1.6); }
+    .sidebar-links a:hover img,
+    .sidebar-links a:focus-visible img { opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sidebar-links a,
+      .sidebar-links a:hover,
+      .sidebar-links a:active { transition: none; transform: none; }
+    }
 
     /* ── main content ── */
     main {
@@ -467,8 +526,18 @@
       }
       .sidebar-photo  { width: 72px; height: 96px; }
       .sidebar-name   { font-size: 1rem; }
-      .sidebar-tagline { display: none; }
+      /* tagline : sur sa propre ligne pleine largeur pour ne pas
+         comprimer le couple photo/nom ni le bouton CV */
+      .sidebar-tagline {
+        display: block;
+        flex: 1 1 100%;
+        max-width: 34ch;
+        margin: 0 auto;
+        font-size: .74rem;
+        line-height: 1.35;
+      }
       .sidebar-divider { width: 100%; margin: .1rem 0; }
+      .sidebar-links   { max-width: 420px; margin: 0 auto; }
 
       /* contenu principal */
       main {
@@ -488,9 +557,19 @@
       .projects-grid { grid-template-columns: 1fr; }
       .skills-grid   { grid-template-columns: minmax(0, 1fr); }
       .profile-text  { padding: 1rem 1.1rem; }
+
+      .sidebar-tagline { font-size: .72rem; max-width: 30ch; }
+      .sidebar-links   { gap: .5rem; }
+      .sidebar-links a { padding: .55rem .35rem; font-size: .72rem; gap: .35rem; }
     }
 
     @media (max-width: 380px) {
       aside { padding: 1rem; }
       main  { padding: 1.2rem .75rem 5rem; }
+
+      /* la grille 2 colonnes tient encore (~145px/bouton) : on rétrécit
+         seulement le contenu plutôt que de repasser en une colonne */
+      .sidebar-tagline { font-size: .7rem; }
+      .sidebar-links a { padding: .5rem .3rem; font-size: .68rem; }
+      .sidebar-links img { width: 16px; height: 16px; }
     }
