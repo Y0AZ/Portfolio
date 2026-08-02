@@ -267,7 +267,7 @@
       margin-bottom: 1.8rem;
       color: #e8edf5;
     }
-    .intern-card h3 { font-family: var(--serif); font-size:1.1rem; margin-bottom:.5rem; color:var(--accent); }
+    .intern-card h3 { font-family: var(--serif); font-size:1.1rem; margin-bottom:.5rem; color:var(--card); }
     .intern-card p  { font-size:.9rem; color: #041123; }
 
     .projects-grid {
@@ -293,7 +293,10 @@
     /* ── competences ── */
     .skills-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      /* minmax(0,1fr) et non 1fr : « 1fr » vaut « minmax(auto,1fr) », dont le minimum
+         auto est la largeur min-content de l'item. Les slides Swiper ayant flex-shrink:0
+         et une largeur inline, ce minimum explose et la piste déborde de la grille. */
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 1.8rem;
     }
     .skill-category {
@@ -301,6 +304,7 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 1.4rem;
+      min-width: 0; /* même raison : autorise l'item à être plus étroit que son contenu */
     }
     .skill-category h5 {
       font-size:.82rem;
@@ -312,7 +316,16 @@
     }
 
     /* Swiper */
-    .swiper-skill { max-height: 120px; }
+    /* Référentiel des flèches, qui sont hors du .swiper : celui-ci est en
+       overflow:hidden et les clipperait dès qu'elles sortent dans les gouttières. */
+    .skill-carousel { position: relative; padding: 0 1.2rem; }
+    .swiper-skill {
+      padding-bottom: 1.3rem; /* place pour les bullets, en position absolue */
+      --swiper-pagination-bottom: 0px;
+      --swiper-navigation-top-offset: calc(50% - .65rem); /* recentre malgré le padding bas */
+    }
+    .skill-carousel .swiper-button-prev { left: 0; }
+    .skill-carousel .swiper-button-next { right: 0; }
     .swiper-slide {
       background: rgba(255,255,255,.05) !important;
       border-radius: 8px !important;
@@ -473,7 +486,7 @@
       .section-card  { padding: 1.5rem 1.1rem; }
       .section-title { font-size: 1.5rem; }
       .projects-grid { grid-template-columns: 1fr; }
-      .skills-grid   { grid-template-columns: 1fr; }
+      .skills-grid   { grid-template-columns: minmax(0, 1fr); }
       .profile-text  { padding: 1rem 1.1rem; }
     }
 

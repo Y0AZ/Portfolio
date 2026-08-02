@@ -76,7 +76,7 @@ const translations = {
       contact: 'Contact'
     },
     profile: {
-      text: "Hello 👋🏾,<br><br>I am Aymeric YAPI, a <strong>recent graduate with a Bachelor's degree in Computer Science</strong>, and I am continuing my academic journey this year 2025-2026 with my first year of a Master's in Software Development, aiming to build <strong>expertise in information systems and software integration.</strong><br><br>My goal is to combine this training with professional experience, aligning my technical skills with real-world needs and fully contributing to my host company's projects while honing my know-how.<br><br>This experience will be my best opportunity to put my abilities into practice and, above all, the stepping stone to launch my professional career and develop my skills in a real-world environment.<br><br><em>The proposed schedule is 2 weeks at the company and 1 week at school.</em>"
+      text: "I am Aymeric YAPI, a <strong>recent graduate with a Bachelor's degree in Computer Science</strong>, and I am continuing my academic journey this year 2025-2026 with my first year of a Master's in Software Development, aiming to build <strong>expertise in information systems and software integration.</strong><br><br>My goal is to combine this training with professional experience, aligning my technical skills with real-world needs and fully contributing to my host company's projects while honing my know-how.<br><br>This experience will be my best opportunity to put my abilities into practice and, above all, the stepping stone to launch my professional career and develop my skills in a real-world environment.<br><br><em>The proposed schedule is 2 weeks at the company and 1 week at school.</em>"
     },
     exp: {
       stageTitle: '[INTERNSHIP] PLM Development',
@@ -122,11 +122,55 @@ createApp({
     const t = computed(() => translations[lang.value]);
     const toggleLang = () => { lang.value = lang.value === 'fr' ? 'en' : 'fr'; };
 
+    // Une instance Swiper par carrousel de #competences.
+    const skillSwipers = [];
+
+    const initSkillSwipers = () => {
+      document.querySelectorAll('#competences .swiper-skill').forEach(el => {
+        const slideCount = el.querySelectorAll('.swiper-slide').length;
+        // Les flèches vivent à côté du .swiper, pas dedans.
+        const scope = el.closest('.skill-carousel') || el;
+
+        skillSwipers.push(new Swiper(el, {
+          slidesPerView: 2,
+          spaceBetween: 10,
+          // Swiper 11 refuse le mode boucle sous ~2x slidesPerView et laisse alors
+          // le carrousel figé : on ne l'active que si la catégorie a assez de slides.
+          loop: slideCount >= 6,
+          watchOverflow: true,
+          // Pas de observer/observeParents ici : Swiper écrit une largeur inline sur
+          // chaque slide, ce que le MutationObserver interprète comme un changement de
+          // DOM et qui relance update() — boucle de rétroaction sur la largeur.
+          // Noeuds DOM locaux, PAS des sélecteurs globaux : sinon les 4 carrousels
+          // se partagent la pagination et les flèches du premier.
+          pagination: {
+            el: el.querySelector('.swiper-pagination'),
+            clickable: true
+          },
+          navigation: {
+            nextEl: scope.querySelector('.swiper-button-next'),
+            prevEl: scope.querySelector('.swiper-button-prev')
+          },
+          breakpoints: {
+            640: { slidesPerView: 3, spaceBetween: 10 }
+          }
+        }));
+      });
+    };
+
+    const updateSkillSwipers = () => {
+      skillSwipers.forEach(s => { if (!s.destroyed) s.update(); });
+    };
+
+    // Les .swiper sont en v-once : le changement de langue ne touche pas leur DOM,
+    // les instances survivent. On se contente de recalculer les dimensions au cas où
+    // le re-render aurait décalé la mise en page.
     watch(lang, async () => {
       await nextTick();
+      updateSkillSwipers();
     });
 
-    onMounted(() => {
+    onMounted(async () => {
       const navToggle = document.getElementById('navToggle');
       const navLinks  = document.getElementById('navLinks');
       if (navToggle && navLinks) {
@@ -152,6 +196,16 @@ createApp({
         const el = document.getElementById(id);
         if (el) observer.observe(el);
       });
+
+      // Après que Vue ait rendu ses propres noeuds dans #app.
+      await nextTick();
+      initSkillSwipers();
+
+      // Filet de sécurité : les webfonts (DM Sans) arrivent après le premier rendu et
+      // peuvent décaler la hauteur des slides. On recalcule une fois tout chargé.
+      if (document.readyState !== 'complete') {
+        window.addEventListener('load', () => updateSkillSwipers(), { once: true });
+      }
     });
 
     return { activeSection, lang, t, toggleLang };
