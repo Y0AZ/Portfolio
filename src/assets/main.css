@@ -1,0 +1,46 @@
+@import "@fontsource-variable/jetbrains-mono";
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme static {
+  --font-sans: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --color-cream: #f5f0e1;
+  --color-sand: #d4c2a1;
+  --color-night: #1c2535;
+  --color-night-soft: #26314a;
+  --color-ocean: #1e3d59;
+  --color-mist: #e8edf5;
+  --color-mist-soft: #c4cdd9;
+}
+
+/* Les composants Nuxt UI lisent ces variables : la palette se règle ici. */
+.dark {
+  --ui-primary: var(--color-sand);
+  --ui-bg: var(--color-ocean);
+  --ui-bg-elevated: var(--color-night-soft);
+  --ui-bg-accented: #303d5c;
+  --ui-text: var(--color-mist);
+  --ui-text-highlighted: var(--color-mist);
+  --ui-text-toned: var(--color-mist-soft);
+  --ui-text-muted: var(--color-mist-soft);
+  --ui-text-dimmed: var(--color-mist-soft);
+  --ui-text-inverted: var(--color-night);
+  --ui-border: rgb(255 255 255 / 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background: var(--color-cream);
+  font-variant-ligatures: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
