@@ -13,7 +13,7 @@ import { education } from '../../data/education'
         indicator: 'mt-1.5 bg-primary',
         separator: 'bg-accented',
         date: 'text-sm',
-        title: 'text-base font-semibold'
+        title: 'font-display text-lg font-semibold'
       }"
     />
   </SectionCard>

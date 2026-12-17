@@ -17,7 +17,7 @@ const menuOpen = ref(false)
 <template>
   <header class="sticky top-0 z-10 bg-night" @keydown.esc="menuOpen = false">
     <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-      <a href="#profil" class="rounded-lg bg-black/25 px-3 py-1.5 text-sm font-semibold text-primary shadow-hollow">
+      <a href="#profil" class="rounded-lg bg-black/25 px-3 py-1.5 font-display font-semibold text-primary shadow-hollow">
         {{ profile.status }}
       </a>
       <UButton

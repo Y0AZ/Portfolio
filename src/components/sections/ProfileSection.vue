@@ -5,7 +5,7 @@ import { profile } from '../../data/profile'
 
 <template>
   <SectionCard id="profil" title="Profil">
-    <div class="max-w-[72ch] space-y-4 leading-relaxed">
+    <div class="max-w-[65ch] space-y-4 leading-relaxed">
       <p v-for="paragraph in profile.paragraphs" :key="paragraph">{{ paragraph }}</p>
     </div>
     <dl class="mt-6 grid gap-x-6 gap-y-2 border-t border-default pt-6 text-sm sm:grid-cols-[10ch_1fr]">
