@@ -1,7 +1,7 @@
 export const profile = {
-  name: 'Aymeric Yapi Odje',
+  name: 'Aymeric Yapi',
   title: 'Étudiant ingénieur logiciel & IA',
-  status: "En recherche d'alternance",
+  status: "Aymeric YAPI",
   slogan: '« Apprendre, développer, tester, les maîtres mots de ma motivation ! »',
   cv: '/CV_Aymeric_Yapi_Odje.pdf',
   paragraphs: [

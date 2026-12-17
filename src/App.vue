@@ -6,9 +6,6 @@ import ExperienceSection from './components/sections/ExperienceSection.vue'
 import ProjectsSection from './components/sections/ProjectsSection.vue'
 import SkillsSection from './components/sections/SkillsSection.vue'
 import EducationSection from './components/sections/EducationSection.vue'
-import { profile } from './data/profile'
-
-const year = new Date().getFullYear()
 </script>
 
 <template>
@@ -23,5 +20,4 @@ const year = new Date().getFullYear()
       <EducationSection />
     </main>
   </div>
-  <footer class="px-4 pb-8 text-center text-sm text-night">© {{ year }} {{ profile.name }}</footer>
 </template>
