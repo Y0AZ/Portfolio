@@ -25,6 +25,7 @@ export const techIcons = {
   'Playwright': 'i-devicon-plain-playwright',
   'PostgreSQL': 'i-devicon-plain-postgresql',
   'Postman': 'i-devicon-plain-postman',
+  'Pytest': 'i-devicon-plain-pytest',
   'Python': 'i-devicon-plain-python',
   'React': 'i-devicon-react',
   'Redis': 'i-devicon-plain-redis',

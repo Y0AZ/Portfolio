@@ -4,6 +4,8 @@ Bonjour et bienvenue ! 👋
 
 Voici le code de mon portfolio : une seule page pour découvrir mon parcours, mes projets et les outils que j'utilise.
 
+**[Voir le site](https://portfolio-aymericyapi.vercel.app)**
+
 ![Aperçu du portfolio](public/apercu.png)
 
 ## Fait avec
