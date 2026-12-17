@@ -1,6 +1,7 @@
 export const profile = {
   name: 'Aymeric Yapi Odje',
   title: 'Étudiant ingénieur logiciel & IA',
+  slogan: '« Apprendre, développer, tester, les maîtres mots de ma motivation ! »',
   cv: '/CV_Aymeric_Yapi_Odje.pdf',
   paragraphs: [
     "Étudiant en Mastère Expert SI et ingénierie logicielle (Bac+5) à l'EPSI, je recherche un contrat d'apprentissage ou un stage alterné de 6 à 12 mois.",
